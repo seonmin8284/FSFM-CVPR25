@@ -14,6 +14,10 @@ services:
       - NVIDIA_VISIBLE_DEVICES=all
       - NVIDIA_DRIVER_CAPABILITIES=compute,utility
       - CUDA_VISIBLE_DEVICES=0
+      # Model and dataset configuration
+      - MODEL_SIZE=ViT-B  # Options: ViT-S, ViT-B, ViT-L, all
+      - DATASET_TYPE=minimal  # Options: minimal, dfd, diff, fas, all
+      - AUTO_DOWNLOAD_DATASETS=false  # Set to true to auto-download datasets on first run
 
     # Volumes - mount local directories
     volumes:
@@ -23,6 +27,10 @@ services:
       - ./outputs:/workspace/outputs
       - ./logs:/workspace/logs
       - ./checkpoints:/workspace/checkpoints
+      - ./scripts:/workspace/scripts
+      # Persistent storage for downloaded models and setup state
+      - pretrained_models:/workspace/fsvfm/pretrain/checkpoint/pretrained_models
+      - setup_state:/workspace/.setup_state
 
     # Ports
     ports:
@@ -47,3 +55,10 @@ services:
             - driver: nvidia
               count: all
               capabilities: [gpu]
+
+# Named volumes for persistent storage
+volumes:
+  pretrained_models:
+    driver: local
+  setup_state:
+    driver: local

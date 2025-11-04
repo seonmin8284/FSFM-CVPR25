@@ -51,13 +51,23 @@ COPY . .
 RUN mkdir -p /workspace/data \
     /workspace/outputs \
     /workspace/logs \
-    /workspace/checkpoints
+    /workspace/checkpoints \
+    /workspace/datasets/pretrain/preprocess/tools
+
+# Copy and setup scripts
+COPY scripts/*.sh /workspace/scripts/
+COPY docker-entrypoint.sh /workspace/
 
 # Set permissions
-RUN chmod -R 777 /workspace
+RUN chmod +x /workspace/scripts/*.sh && \
+    chmod +x /workspace/docker-entrypoint.sh && \
+    chmod -R 777 /workspace
 
 # Expose ports for Jupyter and Tensorboard
 EXPOSE 8888 6006
+
+# Set entrypoint
+ENTRYPOINT ["/workspace/docker-entrypoint.sh"]
 
 # Default command
 CMD ["/bin/bash"]

@@ -37,6 +37,22 @@ This is the implementation of [FSVFM](https://fsfm-3c.github.io/fsvfm.html), an 
 *  **2025-10**: All codes, including data-preprocessing, pre-training, fine-tuning, efficient-tuning, and testing, are released at [this page](https://github.com/wolo-wolo/FSFM-CVPR25/tree/FSVFM-extension). <br> ⛔ **Note that use `git clone --branch FSVFM-extension --single-branch https://github.com/wolo-wolo/FSFM-CVPR25.git`**
 *  **2025-10**: Our paper is available at <a href='https://arxiv.org/abs/2510.10663'><img src='https://img.shields.io/badge/Paper-arXiv-red'></a>
 
+## 🐳 Docker Quick Start
+> **NEW!** Fully automated setup with Docker - models, datasets, and dependencies automatically downloaded!  
+> See [DOCKER_SETUP.md](./DOCKER_SETUP.md) for detailed Docker setup guide.
+
+```bash
+# Clone and run with Docker
+git clone https://github.com/wolo-wolo/FSFM-CVPR25.git
+cd FSFM-CVPR25
+docker-compose up -d
+docker exec -it fsfm-training bash
+
+# Everything is automatically set up! Start training immediately:
+cd fsvfm/finetune/cross_dataset_DFD_and_DiFF
+bash scripts_DFD/run_DfD-ViT-B.sh
+```
+
 ## Table of Contents
 > If you are only interested in a specific downstream task, just download [🤗 Pre-trained Checkpoints (➕FS-VFM Extension🔼)](#pre-trained-model), skip [⏳ FS-VFM Pre-training](#fsvfm-pretraining), and start [⚫ Cross-Dataset Deepfake Detection (DfD)](#dfd), [⚫ Unseen Diffusion Facial Forgery Detection (DiFF)](#diff), or [⚫ Cross-Domain Face Anti-Spoofing (FAS)](#fas), directly.
 
