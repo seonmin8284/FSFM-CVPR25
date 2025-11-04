@@ -1,0 +1,86 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Data and large files
+data/
+datasets/finetune_datasets/
+datasets/pretrain/preprocess/tools/facer/
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.mp4
+*.avi
+*.mov
+
+# Training outputs (will be mounted as volumes)
+runs/
+outputs/
+logs/
+checkpoints/
+pretrain/
+
+# Model weights (too large for build context)
+*.pt
+*.pth
+*.ckpt
+*.pth.tar
+*.safetensors
+
+# Jupyter
+.ipynb_checkpoints
+*.ipynb
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+
+# Compressed files
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+
+# Temporary files
+*.tmp
+*.bak
+temp/
+tmp/
+
+# Documentation
+*.md
+!README.md
+docs/
+assets/
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore

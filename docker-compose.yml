@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  fsfm:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: fsfm-cvpr25:latest
+    container_name: fsfm-training
+
+    # GPU configuration
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      - CUDA_VISIBLE_DEVICES=0
+
+    # Volumes - mount local directories
+    volumes:
+      - ./fsvfm:/workspace/fsvfm
+      - ./datasets:/workspace/datasets
+      - ./data:/workspace/data
+      - ./outputs:/workspace/outputs
+      - ./logs:/workspace/logs
+      - ./checkpoints:/workspace/checkpoints
+
+    # Ports
+    ports:
+      - "8888:8888"  # Jupyter
+      - "6006:6006"  # Tensorboard
+
+    # Working directory
+    working_dir: /workspace
+
+    # Keep container running
+    stdin_open: true
+    tty: true
+
+    # Shared memory size (important for PyTorch DataLoader)
+    shm_size: '16gb'
+
+    # Resource limits (optional, adjust as needed)
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
