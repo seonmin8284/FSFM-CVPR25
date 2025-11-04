@@ -29,16 +29,17 @@ ENV/
 env/
 .virtualenv/
 
-# PyTorch
+# PyTorch (모델 가중치 파일 및 체크포인트 폴더 제외)
 *.pt
 *.pth
 *.ckpt
+*.pth.tar
+*.safetensors
 checkpoint/
 checkpoints/
 
 # Jupyter Notebook
 .ipynb_checkpoints
-*.ipynb
 
 # IDEs
 .vscode/
@@ -51,33 +52,15 @@ checkpoints/
 # Data and Datasets
 data/
 datasets/finetune_datasets/
+datasets/pretrain/*
+!datasets/pretrain/preprocess/
 datasets/pretrain/preprocess/tools/facer/
 
-# Training outputs
-runs/
-logs/
-outputs/
-pretrain/
-*.log
-*.csv
-
-# Model weights and checkpoints
-*.pth.tar
-*.safetensors
-pretrained_weights/
-model_weights/
+# Training outputs (루트의 pretrain만 제외, fsvfm/pretrain은 포함)
+/pretrain/
 
 # Tensorboard
 events.out.tfevents.*
-
-# Images and videos
-*.jpg
-*.jpeg
-*.png
-*.gif
-*.mp4
-*.avi
-*.mov
 
 # Compressed files
 *.zip
